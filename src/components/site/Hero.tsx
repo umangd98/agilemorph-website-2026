@@ -10,6 +10,7 @@ import { ONE_LINER, PROOF } from "@/content/site";
 
 import { Explainer } from "./Explainer";
 import { BookButton, ButtonLink } from "./Button";
+import { WithMarks } from "./PartnerMark";
 import { HeroLoop, useLoopCycle } from "./HeroLoop";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -128,7 +129,9 @@ export function Hero() {
         <Container>
           <ul className="flex flex-wrap gap-x-10 gap-y-2 border-t border-rule/80 py-5 text-[0.9375rem] text-ink-muted">
             {PROOF.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                <WithMarks text={item} />
+              </li>
             ))}
           </ul>
         </Container>
