@@ -21,3 +21,38 @@ export function PartnerMark({ name, mono, className }: { name: string; mono?: bo
     </svg>
   );
 }
+
+/* Amazon and Y Combinator wordmarks: in colour, or as single-colour masks that take the faint text colour like the partner marks. */
+const LOGOS = {
+  Amazon: { src: "/logos/amazon.png", mono: "/logos/amazon-mono.png", alt: "Amazon", ratio: 212 / 64, className: "h-[1.25em] align-[-0.4em]" },
+  "Y Combinator": { src: "/logos/y-combinator.png", mono: "/logos/y-combinator-mono.png", alt: "Y Combinator", ratio: 306 / 64, className: "h-[1.4em] align-[-0.36em]" },
+} as const;
+
+/** Text with "Amazon" and "YC" swapped for their logos, the names kept as alt text. Grey unless `color` is set. */
+export function WithMarks({ text, color }: { text: string; color?: boolean }) {
+  return text.split(/(Amazon|YC-backed)/).map((part, i) => {
+    const logo = part === "Amazon" ? LOGOS.Amazon : part === "YC-backed" ? LOGOS["Y Combinator"] : null;
+    if (!logo) return part;
+    return (
+      <span key={i} className="whitespace-nowrap">
+        {color ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a small inline wordmark sized in em
+          <img src={logo.src} alt={logo.alt} className={cn("inline-block w-auto", logo.className)} />
+        ) : (
+          <span
+            role="img"
+            aria-label={logo.alt}
+            className={cn("inline-block bg-ink-faint", logo.className)}
+            style={{
+              aspectRatio: logo.ratio,
+              maskImage: `url(${logo.mono})`,
+              maskSize: "contain",
+              maskRepeat: "no-repeat",
+            }}
+          />
+        )}
+        {part === "YC-backed" && "-backed"}
+      </span>
+    );
+  });
+}
