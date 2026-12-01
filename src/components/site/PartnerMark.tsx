@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { PARTNER_MARKS } from "@/content/partner-marks";
 import { cn } from "@/lib/utils";
 
@@ -24,9 +22,10 @@ export function PartnerMark({ name, mono, className }: { name: string; mono?: bo
   );
 }
 
+/* Single-colour masks of the Amazon and Y Combinator wordmarks, so they take the text colour like the partner marks. */
 const LOGOS = {
-  Amazon: { src: "/logos/amazon.png", alt: "Amazon", width: 212, height: 64, className: "h-[1.25em] align-[-0.4em]" },
-  "Y Combinator": { src: "/logos/y-combinator.png", alt: "Y Combinator", width: 306, height: 64, className: "h-[1.4em] align-[-0.36em]" },
+  Amazon: { src: "/logos/amazon-mono.png", alt: "Amazon", ratio: 212 / 64, className: "h-[1.25em] align-[-0.4em]" },
+  "Y Combinator": { src: "/logos/y-combinator-mono.png", alt: "Y Combinator", ratio: 306 / 64, className: "h-[1.4em] align-[-0.36em]" },
 } as const;
 
 /** Text with "Amazon" and "YC" swapped for their logos, the names kept as alt text. */
@@ -36,12 +35,16 @@ export function WithMarks({ text }: { text: string }) {
     if (!logo) return part;
     return (
       <span key={i} className="whitespace-nowrap">
-        <Image
-          src={logo.src}
-          alt={logo.alt}
-          width={logo.width}
-          height={logo.height}
-          className={cn("inline-block w-auto", logo.className)}
+        <span
+          role="img"
+          aria-label={logo.alt}
+          className={cn("inline-block bg-ink-faint", logo.className)}
+          style={{
+            aspectRatio: logo.ratio,
+            maskImage: `url(${logo.src})`,
+            maskSize: "contain",
+            maskRepeat: "no-repeat",
+          }}
         />
         {part === "YC-backed" && "-backed"}
       </span>
