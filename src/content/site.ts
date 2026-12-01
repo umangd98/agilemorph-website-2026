@@ -25,16 +25,16 @@ export const COMPANY = {
 export const SITE_TITLE = "Forward Deployed Engineering for AI | Agilemorph";
 
 export const ONE_LINER =
-  "We're one of India's first forward deployed engineering firms. We work out where AI fits in your business, build it into the systems you already run or from scratch, ship it, make sure your people use it, and keep improving it from their feedback.";
+  "We're a forward deployed engineering firm. We work out where AI fits in your business, build it into the systems you already run or from scratch, ship it, make sure your people use it, and keep improving it from their feedback.";
 
 export const SITE_DESCRIPTION =
-  "Agilemorph is a forward deployed engineering firm in India. Our engineers embed with your teams, build AI into the systems you run, and stay until it's used.";
+  "Agilemorph is a forward deployed engineering firm. Our engineers embed with your teams, build AI into the systems you run, and stay until it's used.";
 
 export const FDE_EXPLAINER =
   "Forward Deployed Engineering means our engineers work inside your business, alongside your teams, instead of building from a requirements document at a distance. We learn how the work really happens, build AI into the systems you already run or build new ones where nothing fits, measure whether people use it, and keep improving it until they do.";
 
 export const FOOTER_TAGLINE =
-  "Forward Deployed Engineering, built in India. AI built around how you work, adopted by your people, owned by you.";
+  "Forward Deployed Engineering. AI built around how you work, adopted by your people, owned by you.";
 
 export const NAV = [
   { label: "How we work", href: "/how-we-work" },

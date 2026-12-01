@@ -21,3 +21,17 @@ export function PartnerMark({ name, mono, className }: { name: string; mono?: bo
     </svg>
   );
 }
+
+/** Text with the Amazon and Y Combinator marks set before their names. */
+export function WithMarks({ text }: { text: string }) {
+  return text.split(/(Amazon|YC-backed)/).map((part, i) => {
+    const name = part === "Amazon" ? "Amazon" : part === "YC-backed" ? "Y Combinator" : null;
+    if (!name) return part;
+    return (
+      <span key={i} className="whitespace-nowrap">
+        <PartnerMark name={name} className="mr-1 inline-block h-[1.05em] w-[1.05em] align-[-0.15em]" />
+        {part}
+      </span>
+    );
+  });
+}
