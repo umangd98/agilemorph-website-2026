@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { PARTNER_MARKS } from "@/content/partner-marks";
 import { cn } from "@/lib/utils";
 
@@ -22,15 +24,26 @@ export function PartnerMark({ name, mono, className }: { name: string; mono?: bo
   );
 }
 
-/** Text with the Amazon and Y Combinator marks set before their names. */
+const LOGOS = {
+  Amazon: { src: "/logos/amazon.png", alt: "Amazon", width: 212, height: 64, className: "h-[1.25em] align-[-0.4em]" },
+  "Y Combinator": { src: "/logos/y-combinator.png", alt: "Y Combinator", width: 306, height: 64, className: "h-[1.4em] align-[-0.36em]" },
+} as const;
+
+/** Text with "Amazon" and "YC" swapped for their logos, the names kept as alt text. */
 export function WithMarks({ text }: { text: string }) {
   return text.split(/(Amazon|YC-backed)/).map((part, i) => {
-    const name = part === "Amazon" ? "Amazon" : part === "YC-backed" ? "Y Combinator" : null;
-    if (!name) return part;
+    const logo = part === "Amazon" ? LOGOS.Amazon : part === "YC-backed" ? LOGOS["Y Combinator"] : null;
+    if (!logo) return part;
     return (
       <span key={i} className="whitespace-nowrap">
-        <PartnerMark name={name} className="mr-1 inline-block h-[1.05em] w-[1.05em] align-[-0.15em]" />
-        {part}
+        <Image
+          src={logo.src}
+          alt={logo.alt}
+          width={logo.width}
+          height={logo.height}
+          className={cn("inline-block w-auto", logo.className)}
+        />
+        {part === "YC-backed" && "-backed"}
       </span>
     );
   });
