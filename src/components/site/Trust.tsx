@@ -78,7 +78,7 @@ export function TeamStrip() {
       <Faces />
       <div>
         <h3 className="type-heading">{TRUST.team.heading}</h3>
-        <p className="mt-2 max-w-2xl text-ink-muted"><WithMarks text={TRUST.team.body} />
+        <p className="mt-2 max-w-2xl text-ink-muted"><WithMarks text={TRUST.team.body} color />
         </p>
       </div>
       <p className="flex items-center gap-3 self-start rounded-xl bg-paper px-4 py-3 ring-1 ring-rule lg:self-center">
