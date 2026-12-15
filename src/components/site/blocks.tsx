@@ -4,6 +4,8 @@ import Link from "next/link";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { FOUNDERS, GAP } from "@/content/site";
 
+import { WithMarks } from "./PartnerMark";
+
 export { Explainer } from "./Explainer";
 export {
   ComparisonSwitch as Comparison,
@@ -57,7 +59,8 @@ export function Founders() {
               <p className="text-[0.9375rem] text-ink-muted">{founder.role}</p>
             </div>
           </div>
-          <p className="mt-6 max-w-lg">{founder.bio}</p>
+          <p className="mt-6 max-w-lg"><WithMarks text={founder.bio} />
+          </p>
           <p className="mt-4 max-w-lg text-[0.9375rem] text-ink-muted">{founder.stack}</p>
         </article>
       ))}

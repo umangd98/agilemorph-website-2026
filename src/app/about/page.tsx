@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata: Metadata = pageMetadata({
   title: "About Our Forward Deployed Engineering Team",
   description:
-    "Agilemorph is one of India's first forward deployed engineering firms, based in Nagpur and working with clients wherever they are.",
+    "Agilemorph is a forward deployed engineering firm. We work with clients wherever they are.",
   path: "/about",
   share: "about",
 });
@@ -21,7 +21,7 @@ export default function AboutPage() {
     <PageShell>
       <section className="pt-14 pb-16 sm:pt-20 sm:pb-20">
         <Container>
-          <h1 className="type-display max-w-4xl">One of India&apos;s first forward deployed engineering firms.</h1>
+          <h1 className="type-display max-w-4xl">A forward deployed engineering firm.</h1>
           <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
             <p className="type-lede max-w-xl text-ink-muted">
               We find where AI fits in your business, build it into the systems you already run or from scratch,

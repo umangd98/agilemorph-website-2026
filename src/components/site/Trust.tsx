@@ -4,7 +4,7 @@ import { Container } from "@/components/Container";
 import { FOUNDERS, PARTNER_STRIP, TRUST } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-import { PartnerMark } from "./PartnerMark";
+import { PartnerMark, WithMarks } from "./PartnerMark";
 
 /*
  * Trust points placed down the homepage. Each sits beside the claim it backs:
@@ -78,7 +78,8 @@ export function TeamStrip() {
       <Faces />
       <div>
         <h3 className="type-heading">{TRUST.team.heading}</h3>
-        <p className="mt-2 max-w-2xl text-ink-muted">{TRUST.team.body}</p>
+        <p className="mt-2 max-w-2xl text-ink-muted"><WithMarks text={TRUST.team.body} color />
+        </p>
       </div>
       <p className="flex items-center gap-3 self-start rounded-xl bg-paper px-4 py-3 ring-1 ring-rule lg:self-center">
         <PartnerMark name="Toptal" className="h-6 w-6" />
