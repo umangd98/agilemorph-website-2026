@@ -59,7 +59,10 @@ const nextConfig: NextConfig = {
       { source: "/contact-us", destination: "/contact", statusCode: 301 },
       { source: "/privacy-policy-2", destination: "/privacy", statusCode: 301 },
       { source: "/privacy-policy", destination: "/privacy", statusCode: 301 },
+      // There is no terms page; privacy is the only legal page on the site.
+      { source: "/terms-of-services", destination: "/privacy", statusCode: 301 },
       { source: "/section", destination: "/", statusCode: 301 },
+      { source: "/index.html", destination: "/", statusCode: 301 },
       { source: "/tag/:path*", destination: "/blog", statusCode: 301 },
       { source: "/category/:path*", destination: "/blog", statusCode: 301 },
       { source: "/feed", destination: "/blog", statusCode: 301 },

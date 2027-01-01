@@ -5,6 +5,11 @@ import { sanityFetch } from "@/sanity/fetch";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { allBlogSlugsQuery } from "@/sanity/queries";
 
+// Built on every request. A cached sitemap is served stale to the first visitor
+// after a quiet spell, which is often a crawler: the live one was found 11 days
+// old and missing a published post.
+export const dynamic = "force-dynamic";
+
 const STATIC_ROUTES: Array<{
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -28,25 +33,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route.priority,
   }));
 
-  // Dynamic routes are best-effort: if Sanity is unreachable at build time,
-  // still ship a valid sitemap of the static routes rather than fail the build.
-  let blogEntries: MetadataRoute.Sitemap = [];
-  try {
-    const posts = await sanityFetch<Array<{ slug: string; updatedAt?: string }>>({
-      query: allBlogSlugsQuery,
-      tags: ["blogPost"],
-    });
-    blogEntries = (posts ?? [])
-      .filter((post) => Boolean(post?.slug))
-      .map((post) => ({
-        url: `${SITE_URL}/blog/${post.slug}`,
-        lastModified: post.updatedAt ? new Date(post.updatedAt) : undefined,
-        changeFrequency: "monthly",
-        priority: 0.6,
-      }));
-  } catch {
-    blogEntries = [];
-  }
+  // If Sanity is unreachable this throws, and crawlers keep the sitemap they
+  // have. Serving one without the posts would tell them the posts are gone.
+  const posts = await sanityFetch<Array<{ slug: string; updatedAt?: string }>>({
+    query: allBlogSlugsQuery,
+    revalidate: 0,
+  });
+  const blogEntries: MetadataRoute.Sitemap = (posts ?? [])
+    .filter((post) => Boolean(post?.slug))
+    .map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: post.updatedAt ? new Date(post.updatedAt) : undefined,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
 
   const caseStudyEntries: MetadataRoute.Sitemap = CASE_STUDIES.map((study) => ({
     url: `${SITE_URL}/case-studies/${study.slug}`,
