@@ -51,7 +51,7 @@ export default function HomePage() {
       <Section
         tone="panel"
         title="What AI can do in your business"
-        intro="Four ways we've put it to work, each with a client we built it for."
+        intro="A few ways we've put it to work, each with a client we built it for."
       >
         <Uses />
       </Section>
