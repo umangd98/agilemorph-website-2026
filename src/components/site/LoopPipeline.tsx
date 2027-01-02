@@ -67,7 +67,7 @@ const diamond = {
   passed: "bg-green ring-green",
 } as const;
 
-export function LoopPipeline({ showDetails = false }: { showDetails?: boolean }) {
+export function LoopPipeline() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
   const reduced = useReducedMotion();
@@ -192,16 +192,6 @@ export function LoopPipeline({ showDetails = false }: { showDetails?: boolean })
                 <div>
                   <p className="font-medium text-green-deep">{phase.verb}</p>
                   <p className="type-lede mt-2">{phase.summary}</p>
-                  {showDetails ? (
-                    <ul className="mt-5 flex flex-col gap-2 text-ink-muted">
-                      {phase.details.map((detail) => (
-                        <li key={detail} className="flex gap-3">
-                          <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-ink-faint" />
-                          <span>{detail}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
                 </div>
                 <div className="self-start rounded-2xl bg-amber-soft px-6 py-5">
                   <p className="text-sm font-medium text-amber">You decide</p>
@@ -262,16 +252,6 @@ export function LoopPipeline({ showDetails = false }: { showDetails?: boolean })
                       >
                         <p className="pt-2 text-[0.9375rem] font-medium text-green-deep">{p.verb}</p>
                         <p className="mt-1 text-[0.9375rem] text-ink-muted">{p.summary}</p>
-                        {showDetails ? (
-                          <ul className="mt-3 flex flex-col gap-1.5 text-sm text-ink-muted">
-                            {p.details.map((detail) => (
-                              <li key={detail} className="flex gap-2.5">
-                                <span aria-hidden className="mt-[0.7em] h-px w-2.5 shrink-0 bg-ink-faint" />
-                                <span>{detail}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : null}
                       </motion.div>
                     ) : null}
                   </AnimatePresence>
