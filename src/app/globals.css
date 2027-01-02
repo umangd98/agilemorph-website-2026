@@ -224,6 +224,90 @@
   }
 }
 
+/* Logo wall cards: the front turns over on hover, keyboard focus or a tap. */
+.flip-card {
+  position: relative;
+  perspective: 56rem;
+}
+
+/* A green line that runs round the card's edge while it is turned over. */
+@property --flip-line {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.flip-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--flip-line), transparent 55%, var(--color-green) 92%, transparent);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.flip-card:focus-visible::after,
+.flip-card[data-turned="true"]::after {
+  opacity: 1;
+  animation: flip-line 2.4s linear infinite;
+}
+
+@keyframes flip-line {
+  to {
+    --flip-line: 360deg;
+  }
+}
+
+.flip-card-inner {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  backface-visibility: hidden;
+}
+
+.flip-card-back,
+.flip-card:focus-visible .flip-card-inner,
+.flip-card[data-turned="true"] .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card:hover::after {
+    opacity: 1;
+    animation: flip-line 2.4s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner {
+    transition: none;
+  }
+
+  /* No movement: the whole edge is green instead. */
+  .flip-card::after {
+    background: var(--color-green);
+    animation: none !important;
+  }
+}
+
 /* Blog post portable text */
 .prose-blog {
   font-family: var(--font-text);

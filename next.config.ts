@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
       { source: "/services/:slug*", destination: WHAT_WE_BUILD, statusCode: 301 },
       { source: "/what-we-build", destination: WHAT_WE_BUILD, statusCode: 301 },
       { source: "/what-we-build/:slug*", destination: WHAT_WE_BUILD, statusCode: 301 },
+      // The coaching product case study gave way to the same client's engineering agents.
+      { source: "/case-studies/ai-coaching-platform-mvp", destination: "/case-studies/ai-engineering-agents-in-slack", statusCode: 301 },
       // Pricing became the engagement model.
       { source: "/pricing", destination: ENGAGEMENT_MODEL, statusCode: 301 },
       // CAT is an R&D product, mentioned on About; its marketing page is retired.

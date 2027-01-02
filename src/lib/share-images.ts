@@ -1,4 +1,4 @@
-import { CASE_STUDIES } from "@/content/case-studies";
+import { FLAGSHIPS } from "@/content/case-studies";
 
 export type ShareCard = { eyebrow: string; headline: string };
 
@@ -16,7 +16,7 @@ export const SHARE_CARDS: Record<string, ShareCard> = {
   blog: { eyebrow: "Blog", headline: "Notes from the work: where AI fits and how it gets used." },
   privacy: { eyebrow: "Privacy policy", headline: "How we handle the data you share with us." },
   ...Object.fromEntries(
-    CASE_STUDIES.map((study) => [`case-${study.slug}`, { eyebrow: "Case study", headline: study.client }]),
+    FLAGSHIPS.map((study) => [`case-${study.slug}`, { eyebrow: "Case study", headline: study.title }]),
   ),
 };
 

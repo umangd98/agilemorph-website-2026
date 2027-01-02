@@ -1,4 +1,5 @@
 import { CASE_STUDIES } from "@/content/case-studies";
+import { clientLabel } from "@/content/clients";
 import { COMPANY, FAQ, FDE_EXPLAINER, ONE_LINER } from "@/content/site";
 import { SITE_URL } from "@/lib/structured-data";
 import { sanityFetch } from "@/sanity/fetch";
@@ -34,7 +35,7 @@ export async function GET() {
     `- [Contact](${SITE_URL}/contact): book a discovery call.`,
     "",
     "## Case studies",
-    ...CASE_STUDIES.map((study) => `- [${study.client}](${SITE_URL}/case-studies/${study.slug}): ${study.headline}`),
+    ...CASE_STUDIES.map((study) => `- [${study.title}](${SITE_URL}/case-studies/${study.slug}): ${study.tier === "founders" ? "Founders' earlier work, not an Agilemorph client project. " : ""}${clientLabel(study.client)}. ${study.built ?? study.results[0]!.line}.`),
     "",
     "## Questions buyers ask",
     ...FAQ.flatMap(([question, answer]) => [`### ${question}`, answer, ""]),

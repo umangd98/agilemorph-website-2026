@@ -3,8 +3,9 @@
  * read and reviewed as one piece. Only the blog lives in Sanity.
  *
  * House rules: spell the name "Agilemorph" (lowercase m). No em dashes. British
- * spelling. No figures beyond the approved ones (40+ projects, Toptal's top 3%). Every page
- * that names Forward Deployed Engineering shows FDE_EXPLAINER in its first
+ * spelling. No figures beyond the approved ones (50+ projects, Toptal's top 3%) and
+ * results a client has confirmed. Clients are named only once cleared: see
+ * clients.ts. Every page that names Forward Deployed Engineering shows FDE_EXPLAINER in its first
  * screen.
  */
 
@@ -44,7 +45,7 @@ export const NAV = [
 ] as const;
 
 export const PROOF = [
-  "40+ projects delivered",
+  "50+ projects delivered",
   "Engineers from Amazon and YC-backed startups",
   "On site or remote, wherever you are",
 ] as const;
@@ -339,7 +340,7 @@ export const CLIENT_TYPES = [
     start: "a discovery audit",
     cta: "Book a discovery call",
     href: COMPANY.bookingHref,
-    example: ["A listed agro-processing company", "listed-agro-processing-company"],
+    example: ["Pajson Agro", "manufacturer-africa-factory-floor"],
   },
   {
     name: "Mid-size businesses",
@@ -347,7 +348,7 @@ export const CLIENT_TYPES = [
     start: "an AI Audit",
     cta: "Book an AI Audit call",
     href: COMPANY.bookingHref,
-    example: ["A Dubai-based owner with factories in Africa", "manufacturer-africa-factory-floor"],
+    example: ["Chronoseconds", "luxury-watch-marketplace-ai-sales-agent"],
   },
   {
     name: "AI-first startups",
@@ -355,7 +356,7 @@ export const CLIENT_TYPES = [
     start: "embedded engineers",
     cta: "Talk to us",
     href: "/contact",
-    example: ["An AI relationship-coaching platform", "ai-coaching-platform-mvp"],
+    example: ["Deeply", "ai-engineering-agents-in-slack"],
   },
 ] as const;
 
