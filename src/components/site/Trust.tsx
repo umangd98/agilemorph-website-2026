@@ -1,15 +1,12 @@
 import Image from "next/image";
 
 import { Container } from "@/components/Container";
-import { FOUNDERS, PARTNER_STRIP, TRUST } from "@/content/site";
+import { FOUNDERS, PARTNER_STRIP } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-import { PartnerMark, WithMarks } from "./PartnerMark";
+import { PartnerMark } from "./PartnerMark";
 
-/*
- * Trust points placed down the homepage. Each sits beside the claim it backs:
- * partners under the hero and the team after the comparison.
- */
+/* Trust points on the homepage: partners under the client logos, and the team on the closing call to action. */
 
 function Marks() {
   return (
@@ -27,11 +24,11 @@ function Marks() {
   );
 }
 
-/** Partner marks in a quiet row directly under the hero. */
+/** Partner marks in a quiet row under the client logos. */
 export function PartnerStrip() {
   return (
     <section className="border-b border-rule">
-      <Container className="flex flex-col gap-4 pt-1 pb-10 lg:flex-row lg:items-center lg:gap-10">
+      <Container className="flex flex-col gap-4 py-8 lg:flex-row lg:items-center lg:justify-center lg:gap-10">
         <p className="shrink-0 text-[0.875rem] text-ink-faint">Certified with</p>
         <Marks />
       </Container>
@@ -68,26 +65,5 @@ export function Faces({ size = "md", ring = "border-paper" }: { size?: "sm" | "m
         + team
       </span>
     </span>
-  );
-}
-
-/** Who the engineers are, shown under the comparison that says they work inside your business. */
-export function TeamStrip() {
-  return (
-    <div className="mt-14 grid items-center gap-6 rounded-panel bg-white p-6 ring-1 ring-rule sm:p-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8">
-      <Faces />
-      <div>
-        <h3 className="type-heading">{TRUST.team.heading}</h3>
-        <p className="mt-2 max-w-2xl text-ink-muted"><WithMarks text={TRUST.team.body} color />
-        </p>
-      </div>
-      <p className="flex items-center gap-3 self-start rounded-xl bg-paper px-4 py-3 ring-1 ring-rule lg:self-center">
-        <PartnerMark name="Toptal" className="h-6 w-6" />
-        <span className="text-[0.875rem] leading-snug text-ink-muted">
-          <span className="block font-semibold text-ink">Top 3% talent</span>
-          Team vetted by Toptal
-        </span>
-      </p>
-    </div>
   );
 }

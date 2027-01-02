@@ -8,8 +8,8 @@ export type ShareCard = { eyebrow: string; headline: string };
  * its cache on the path alone.
  */
 export const SHARE_CARDS: Record<string, ShareCard> = {
-  home: { eyebrow: "Forward Deployed Engineering", headline: "AI, built into the systems you already run, that gets used." },
-  "how-we-work": { eyebrow: "How we work", headline: "Find it, build it, ship it, get it used, make it better." },
+  home: { eyebrow: "Forward Deployed Engineering", headline: "Our engineers work inside your business and build AI your teams use." },
+  "how-we-work": { eyebrow: "How we work", headline: "What forward deployed engineering looks like." },
   about: { eyebrow: "About Agilemorph", headline: "Engineers who work inside your business, not at a distance." },
   "case-studies": { eyebrow: "Case studies", headline: "Engineers embedded with the team, building AI people use." },
   contact: { eyebrow: "Book a discovery call", headline: "Let's find where AI fits in your business." },

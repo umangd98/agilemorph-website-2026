@@ -4,20 +4,12 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { StructuredData } from "@/components/StructuredData";
 import { Adoption } from "@/components/site/Adoption";
-import {
-  Comparison,
-  CtaBand,
-  FaqList,
-  FunctionExplorer,
-  GapStatement,
-  LoopPipeline,
-} from "@/components/site/blocks";
-import { ClientTypes } from "@/components/site/ClientTypes";
+import { CtaBand, FaqList, GapStatement, LoopPipeline, StartPath, Uses } from "@/components/site/blocks";
 import { Hero } from "@/components/site/Hero";
 import { LogoWall } from "@/components/site/LogoWall";
 import { PageShell } from "@/components/site/PageShell";
 import { Section, TermList } from "@/components/site/Section";
-import { Faces, PartnerStrip, TeamStrip } from "@/components/site/Trust";
+import { Faces, PartnerStrip } from "@/components/site/Trust";
 import { LOGO_WALL, LOGO_WALL_MIN } from "@/content/clients";
 import { FAQ, OWNERSHIP, SITE_DESCRIPTION, SITE_TITLE, TRUST } from "@/content/site";
 import { faqPageSchema } from "@/lib/structured-data";
@@ -41,60 +33,55 @@ export default function HomePage() {
       {faqSchema ? <StructuredData data={faqSchema} /> : null}
 
       <Hero />
+
+      {LOGO_WALL.length >= LOGO_WALL_MIN ? (
+        <section className="bg-panel py-14 sm:py-20">
+          <Container>
+            <h2 className="type-title mb-10 text-center sm:mb-12">Trusted by companies across the globe</h2>
+            <LogoWall cards={LOGO_WALL} />
+          </Container>
+        </section>
+      ) : null}
       <PartnerStrip />
 
       <Section className="border-t-0">
         <GapStatement />
       </Section>
 
-      {LOGO_WALL.length >= LOGO_WALL_MIN ? (
-        <section className="bg-panel py-20 sm:py-28">
-          <Container>
-            <h2 className="type-title mb-12 text-center sm:mb-14">Trusted by companies across the globe</h2>
-            <LogoWall cards={LOGO_WALL} />
-          </Container>
-        </section>
-      ) : null}
+      <Section
+        tone="panel"
+        title="What AI can do in your business"
+        intro="A few ways we've put it to work, each with a client we built it for."
+      >
+        <Uses />
+      </Section>
 
       <Section
-        title="Find, build, ship, adopt, iterate"
-        intro="One loop, run with your team. Each stage ends with a decision, and you continue only if the last one delivered."
+        className="border-t-0"
+        title="How forward deployed engineering works"
+        intro="Five stages, run with your team. Each ends with a decision, and you continue only if the last one delivered."
       >
         <LoopPipeline />
         <p className="mt-10">
           <Link href="/how-we-work" className={textLink}>
-            The full engagement model
+            What happens at each stage
           </Link>
         </p>
       </Section>
 
       <Section
-        tone="panel"
-        title="Where AI usually fits"
-        intro="Every business is different, so we start by watching the work. Sometimes AI goes into a system you already run, sometimes we build something new. These are the places we find it most often."
-      >
-        <FunctionExplorer />
-      </Section>
-
-      <Section title="What changes when the engineers sit with you">
-        <Comparison />
-        <TeamStrip />
-      </Section>
-
-      <Section
-        tone="panel"
         title="Adoption is our job"
-        intro="Shipping is half the work. We measure who uses it, listen to what they tell us, and keep improving it until the numbers prove it works."
+        intro="Shipping is half the work. We measure who uses it, and keep improving it until the numbers prove it works."
       >
         <Adoption />
       </Section>
 
-      <Section title={OWNERSHIP.heading}>
-        <TermList items={OWNERSHIP.items} />
+      <Section tone="panel" title={OWNERSHIP.heading}>
+        <TermList items={OWNERSHIP.items} className="lg:grid-cols-4" />
       </Section>
 
-      <Section title="Who we work with">
-        <ClientTypes />
+      <Section className="border-t-0">
+        <StartPath />
       </Section>
 
       <Section title="Questions buyers ask us">

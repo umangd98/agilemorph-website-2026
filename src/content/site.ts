@@ -5,9 +5,14 @@
  * House rules: spell the name "Agilemorph" (lowercase m). No em dashes. British
  * spelling. No figures beyond the approved ones (50+ projects, Toptal's top 3%) and
  * results a client has confirmed. Clients are named only once cleared: see
- * clients.ts. Every page that names Forward Deployed Engineering shows FDE_EXPLAINER in its first
- * screen.
+ * clients.ts.
+ *
+ * Say each thing once. The homepage covers what we do, the proof and how to
+ * start; How we work has the detail; About is the people. Forward deployed
+ * engineering is named on each page and defined in full only on How we work.
  */
+
+import type { ClientId } from "./clients";
 
 export const COMPANY = {
   name: "Agilemorph",
@@ -31,8 +36,9 @@ export const ONE_LINER =
 export const SITE_DESCRIPTION =
   "Agilemorph is a forward deployed engineering firm. Our engineers embed with your teams, build AI into the systems you run, and stay until it's used.";
 
+/** The full definition. Shown once, at the top of How we work, and in llms.txt. */
 export const FDE_EXPLAINER =
-  "Forward Deployed Engineering means our engineers work inside your business, alongside your teams, instead of building from a requirements document at a distance. We learn how the work really happens, build AI into the systems you already run or build new ones where nothing fits, measure whether people use it, and keep improving it until they do.";
+  "Forward deployed engineering means our engineers work inside your business, alongside your teams, instead of building from a requirements document at a distance. We learn how the work really happens, build AI into the systems you already run or build new ones where nothing fits, and keep improving it until people use it.";
 
 export const FOOTER_TAGLINE =
   "Forward Deployed Engineering. AI built around how you work, adopted by your people, owned by you.";
@@ -43,6 +49,13 @@ export const NAV = [
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
 ] as const;
+
+export const HERO = {
+  label: "Forward deployed engineering for AI",
+  heading: "Our engineers work inside your business and build AI your teams use.",
+  body: "We find where AI pays off, build it into the systems you run or from scratch, put it live, and stay until your teams rely on it. You decide at every stage whether to continue.",
+  demo: "What that looks like, team by team. Illustration, not client data.",
+} as const;
 
 export const PROOF = [
   "50+ projects delivered",
@@ -79,202 +92,98 @@ export const COMPARISON = {
   ],
 } as const;
 
-/** The loop we run on every engagement. The hero, the homepage and How we work all tell it. */
+/**
+ * The five stages of every engagement. The homepage plays them as a loop
+ * (`verb`, `summary`); How we work sets out what each one involves (`work`),
+ * what it leaves the client with (`get`) and where it sits in the contract.
+ */
 export const PHASES = [
   {
     name: "Find",
+    part: "Free AI audit",
     verb: "We find where AI fits",
     summary: "We embed with your teams, see how the work really gets done, and find where AI pays off.",
-    details: [
-      "A fixed-scope discovery audit with the people who do the work",
-      "Opportunities ranked, with success criteria agreed upfront",
-    ],
+    work: "We sit with the people who do the work and find where AI pays off.",
+    get: "A report, with opportunities ranked and success criteria agreed upfront",
     decision: "Which workflow do we build first?",
   },
   {
     name: "Build",
+    part: "Pilot",
     verb: "We build what fits",
     summary: "Built into the stack you already run, like your CRM, ERP, helpdesk or inbox, or built from scratch when nothing you have fits the work.",
-    details: [
-      "Error handling, monitoring, audit logs and evals from the first build",
-      "A person in the loop for anything uncertain",
-    ],
+    work: "We build the first workflow in your stack, or from scratch where nothing fits.",
+    get: "Error handling, monitoring, audit logs and evals from the first build",
     decision: "Is it ready for real users?",
   },
   {
     name: "Ship",
+    part: "Pilot",
     verb: "We ship it to production",
     summary: "Live with one team within weeks, in real work, measured against the criteria you agreed.",
-    details: [
-      "Rolled out to a single team first, so problems surface early",
-      "Measured against the success criteria from day one",
-    ],
+    work: "It goes live with one team, in real work, so problems surface early.",
+    get: "Results measured against the agreed criteria from day one",
     decision: "Did it meet the criteria?",
   },
   {
     name: "Adopt",
+    part: "Rollout",
     verb: "We make sure it gets used",
-    summary: "We train, nudge and measure usage until the new way is the default. Adoption is our job, not yours.",
-    details: [
-      "Training with the people who use it, where they work",
-      "Usage measured per team, per person, per week",
-    ],
+    summary: "We train, nudge and measure usage until the new way is the default.",
+    work: "We train people where they work, and follow up until the new way is the default.",
+    get: "Usage measured per team, per person, per week",
     decision: "Is it ready to roll out?",
   },
   {
     name: "Iterate",
+    part: "Rollout",
     verb: "We improve it from feedback",
     summary: "Every week we change it based on what users tell us, then take the same loop to the next team or workflow.",
-    details: [
-      "A weekly review of usage, feedback and data quality",
-      "A dedicated engineer on a monthly retainer as it scales",
-    ],
+    work: "We improve it every week from what users tell us, then start on the next workflow.",
+    get: "A dedicated engineer on a monthly retainer",
     decision: "What do we take on next?",
   },
 ] as const;
 
-/**
- * Hero examples: the same loop run in different parts of a business. Each one
- * names the system it was built into. Illustrative, not client data.
- */
-export const LOOP_EXAMPLES = [
+/** What AI can do for a business, each with a client we built it for. Homepage only. */
+export const USES: Array<{ title: string; body: string; client: ClientId; slug: string; proof: string }> = [
   {
-    team: "Sales",
-    system: "HUBSPOT",
-    systemName: "HubSpot",
-    stages: [
-      "Reps spend their mornings updating deals instead of selling.",
-      "An assistant that turns call notes and emails into deal updates in HubSpot.",
-      "Live with one sales team, with reps approving each update.",
-      "We sit with the reps, see who uses it, and fix what slows them down.",
-      "Reps asked for follow-up drafts. They shipped the next week.",
-    ],
+    title: "Take routine work off your teams",
+    body: "Agents read emails, tickets and documents, do the next step, and ask a person when they're unsure.",
+    client: "customs-logistics",
+    slug: "freight-quote-intake-agent",
+    proof: "Quote requests read, logged and answered from the inbox",
   },
   {
-    team: "Support",
-    system: "ZENDESK",
-    systemName: "Zendesk",
-    stages: [
-      "Agents search several tools for an order before they can reply.",
-      "An agent that drafts replies inside Zendesk, with the order history attached.",
-      "Live on one queue, with a person approving every reply.",
-      "We track which drafts get rewritten and coach the team on the rest.",
-      "Refund requests came next, straight from the team's feedback.",
-    ],
+    title: "Answer questions from your own data",
+    body: "Staff ask in plain English and can check the query behind every answer.",
+    client: "business-data",
+    slug: "plain-english-database-search",
+    proof: "Plain-English questions over a SQL database",
   },
   {
-    team: "Finance",
-    system: "SAP",
-    systemName: "SAP",
-    stages: [
-      "Supplier invoices are keyed in by hand and checked twice.",
-      "Invoice capture that matches each bill to its purchase order in SAP.",
-      "Live for one business unit, with finance approving every exception.",
-      "We track which invoices still go the manual way, and why.",
-      "Credit notes followed, once the team trusted the matching.",
-    ],
+    title: "Reply to customers at any hour",
+    body: "Agents answer on the channels people already use, and hand buyers to your team.",
+    client: "watch-marketplace",
+    slug: "luxury-watch-marketplace-ai-sales-agent",
+    proof: "AI sales agents on WhatsApp, Telegram and voice",
   },
   {
-    team: "Operations",
-    system: "ERP",
-    systemName: "your ERP",
-    stages: [
-      "Updates arrive on WhatsApp and never reach the ERP.",
-      "Voice notes and photos turned into validated records in the ERP.",
-      "Live with one team, with a supervisor confirming anything unclear.",
-      "We see who still reports in chat and help them switch.",
-      "Daily summaries for managers, because they asked for them.",
-    ],
+    title: "Ship software faster",
+    body: "Agents write, test and debug code, and your engineers approve every change.",
+    client: "ai-coaching",
+    slug: "ai-engineering-agents-in-slack",
+    proof: "AI agents that code, test and debug from Slack",
   },
-] as const;
-
-/**
- * Where in a business we usually find AI that pays off, each shown as one piece
- * of work moving through. Some land in a system the client already runs, some
- * in something we build new. Illustrative, not client data. Shown on the homepage.
- */
-export const FUNCTIONS = [
-  {
-    name: "Sales",
-    find: "Reps re-typing calls and emails into the CRM, and leads that wait too long for a reply.",
-    input: ["Call notes", "Wants a demo for their operations team. Budget is approved. Follow up on Friday."],
-    action: "Updates the deal and drafts Friday's follow-up",
-    lands: { name: "Salesforce", built: false },
-    record: [
-      ["Stage", "Demo booked"],
-      ["Next step", "Follow-up, Friday"],
-      ["Draft", "Ready for the rep"],
-    ],
-  },
-  {
-    name: "Customer support",
-    find: "Agents hunting across tools for context, and the same questions answered by hand every day.",
-    input: ["Email from a customer", "My order arrived damaged. Can I get a replacement?"],
-    action: "Pulls up the order and drafts a reply for the agent",
-    lands: { name: "Zendesk", built: false },
-    record: [
-      ["Type", "Replacement"],
-      ["Order history", "Attached"],
-      ["Reply", "Waiting for approval"],
-    ],
-  },
-  {
-    name: "Finance",
-    find: "Invoices, receipts and statements keyed in by hand, and month-end spent reconciling.",
-    input: ["Supplier invoice, PDF", "Last month's packaging invoice, attached to an email."],
-    action: "Reads it and matches it to the purchase order",
-    lands: { name: "SAP", built: false },
-    record: [
-      ["Match", "Purchase order found"],
-      ["Status", "Posted"],
-      ["Exceptions", "None"],
-    ],
-  },
-  {
-    name: "Operations",
-    find: "Updates that live in chat and spreadsheets while the official system goes stale.",
-    input: ["Voice note from the floor", "North warehouse order is loaded, but two pallets short."],
-    action: "Checks it and writes the update into the ERP",
-    lands: { name: "Your ERP", built: false },
-    record: [
-      ["Dispatch", "Loaded"],
-      ["Shortage", "Flagged to the manager"],
-      ["Source", "Voice note, kept"],
-    ],
-  },
-  {
-    name: "People and HR",
-    find: "Policy questions answered by hand, and approvals chased by email because no tool covers them.",
-    input: ["Message from an employee", "Can unused leave carry over to next year?"],
-    action: "Answers from your leave policy and starts the request",
-    lands: { name: "An HR assistant we built for you", built: true },
-    record: [
-      ["Answer", "Sent, with the policy section"],
-      ["Request", "Routed for approval"],
-      ["Owner", "HR team"],
-    ],
-  },
-  {
-    name: "Leadership",
-    find: "Reports assembled by hand from several systems, already out of date when they arrive.",
-    input: ["Question from the COO", "Which region slipped on collections this month?"],
-    action: "Answers from your own data, with the source",
-    lands: { name: "A reporting assistant we built for you", built: true },
-    record: [
-      ["Answer", "West region"],
-      ["Source", "ERP collections report"],
-      ["Updated", "This morning"],
-    ],
-  },
-] as const;
+];
 
 export const OWNERSHIP = {
-  heading: "Yours, not ours",
+  heading: "You stay in control",
   items: [
-    ["Your infrastructure", "Cloud or on-premise. Models and hosting are agreed with your IT team."],
-    ["Your systems", "Built into your CRM, ERP or helpdesk, or as new software that runs on your stack."],
-    ["A full audit trail", "Every write is logged: what changed, where it came from and who confirmed it."],
-    ["Your IP", "Code, workflows, documentation and data belong to you."],
+    ["Runs where you choose", "Your cloud or on-premise, in the systems you run or as new software on your stack."],
+    ["People approve", "Anything uncertain goes to a person before it is saved."],
+    ["Every change is logged", "What changed, where it came from and who confirmed it."],
+    ["You own all of it", "Code, workflows, documentation and data."],
   ],
 } as const;
 
@@ -297,86 +206,41 @@ export const FOUNDERS = [
   },
 ] as const;
 
-export const FAQ = [
-  ["What is Forward Deployed Engineering?", FDE_EXPLAINER],
+/** Questions the pages don't already answer. An optional link goes to the fuller answer. */
+export const FAQ: ReadonlyArray<readonly [question: string, answer: string, link?: { label: string; href: string }]> = [
   [
-    "How is this different from hiring an IT vendor or an automation agency?",
-    "A vendor builds offsite from a document, fixes scope before seeing the work, hands over a system and counts success as delivered to spec. We work inside your business, set scope from what we observe, ship a working workflow in weeks, own adoption, and keep improving it from user feedback.",
+    "What is forward deployed engineering?",
+    "Engineers who work inside your business, beside the people who do the work, instead of building from a document at a distance.",
+    { label: "How we work", href: "/how-we-work" },
   ],
   [
-    "Do you work on site?",
-    "Yes, when the work needs it. Otherwise we work remote-embedded, with daily working sessions with your team.",
+    "How is this different from an IT vendor or an AI agency?",
+    "They usually build offsite from a document, hand over a system and count that as done. We work inside your business, set scope from what we observe, and own adoption after launch.",
+    { label: "See the full comparison", href: "/how-we-work#comparison" },
   ],
   [
     "What systems do you work with?",
     "SAP, Salesforce, HubSpot, Zendesk, ERPs, CRMs, helpdesks, Microsoft 365, Google Workspace, WhatsApp Business, Shopify and custom software.",
   ],
   [
-    "Can you deploy in our own cloud or on-premise?",
-    "Yes. Model choice and hosting are agreed with your IT team.",
-  ],
-  ["Who owns what you build?", "You do: code, workflows, documentation and data."],
-  [
-    "How do engagements start?",
-    "With a fixed-scope discovery audit for enterprises, or an AI Audit for growing businesses. No long contract before you've seen results.",
+    "What does the AI audit cost?",
+    "Nothing. You get the ranked list and a recommendation for what to build first, and pay only if you go ahead with a pilot.",
   ],
   ["How long until something is live?", "The first workflow is usually live in production within weeks of the audit."],
-  [
-    "What happens after it ships?",
-    "We stay. We measure who uses it, collect feedback from the people using it, and ship improvements every week until it is the default way of working.",
-  ],
-  [
-    "Do you only use no-code tools?",
-    "No. We use Make, n8n and Zapier where they fit and write code in Python, TypeScript and Java where they don't.",
-  ],
-  ["Do you work with smaller businesses?", "Yes, through the AI Audit. Same model, smaller scope."],
-] as const;
-
-/** Who we work with, and how an engagement usually starts for each. Shown on the homepage. */
-export const CLIENT_TYPES = [
-  {
-    name: "Enterprises",
-    line: "Many teams, complex systems.",
-    start: "a discovery audit",
-    cta: "Book a discovery call",
-    href: COMPANY.bookingHref,
-    example: ["Pajson Agro", "manufacturer-africa-factory-floor"],
-  },
-  {
-    name: "Mid-size businesses",
-    line: "Ready to work a new way.",
-    start: "an AI Audit",
-    cta: "Book an AI Audit call",
-    href: COMPANY.bookingHref,
-    example: ["Chronoseconds", "luxury-watch-marketplace-ai-sales-agent"],
-  },
-  {
-    name: "AI-first startups",
-    line: "Building an AI product, fast.",
-    start: "embedded engineers",
-    cta: "Talk to us",
-    href: "/contact",
-    example: ["Deeply", "ai-engineering-agents-in-slack"],
-  },
-] as const;
+  ["Do you work on site?", "Yes, when the work needs it. Otherwise we work remote-embedded, with daily working sessions with your team."],
+  ["What happens after it ships?", "We stay. We measure who uses it, collect feedback and ship improvements every week until it is the default way of working."],
+  ["Do you only use no-code tools?", "No. We use Make, n8n and Zapier where they fit and write code in Python, TypeScript and Java where they don't."],
+];
 
 /* -------------------------------------------------------------------------- */
 /* How we work                                                                 */
 /* -------------------------------------------------------------------------- */
 
-export const OUR_READ = {
-  heading: "Your systems aren't the problem. The distance between the work and the system is.",
-  paragraphs: [
-    "So we bring AI to where people already work: an email, a WhatsApp message, a call, a document, a form. We validate what it produces, write it into your system of record, and keep a person in the loop for anything uncertain. Where no system fits the work, we build one from scratch.",
-    "Then we measure usage per team, per person, per week, and keep improving it from what users tell us until the new way is the default.",
-  ],
-} as const;
-
 export const DISCOVERY_AUDIT = [
   ["Shadow", "Time with the people who do the work, from the front line to the back office."],
   ["Map", "Every data path, including email, chat, spreadsheets, calls and the systems you run."],
   ["Measure", "A baseline per team: time spent, update lag, data quality and active users."],
-  ["Deliver", "An audit report, ranked opportunities and a recommendation for what to build first."],
+  ["Deliver", "The ranked report, and a recommendation for what to build first."],
 ] as const;
 
 export const ADOPTION = [
@@ -389,18 +253,18 @@ export const ADOPTION = [
 
 export const CAPABILITIES = [
   {
+    name: "Agents and custom software",
+    body: "Read enquiries, tickets and documents, act through your tools, and hand anything unusual to a person. Where nothing you run fits, we build the application from scratch.",
+    tools: "Claude, OpenAI, Python, TypeScript",
+  },
+  {
     name: "Capture into your system of record",
     body: "WhatsApp messages, voice notes, photos and email turned into validated records in your ERP or CRM.",
     tools: "WhatsApp Business, Claude, n8n, your ERP or CRM API",
   },
   {
-    name: "AI agents and custom software",
-    body: "Agents that read enquiries, tickets and documents, act through your tools, and hand anything unusual to a person. Where nothing you run fits, we build the application from scratch.",
-    tools: "Claude, OpenAI, Python, TypeScript",
-  },
-  {
     name: "Workflow automation and integration",
-    body: "The repeated steps between SAP, Salesforce, your ERP, CRM and store, automated. No-code where it fits, code where it doesn't.",
+    body: "The repeated steps between SAP, Salesforce, your ERP, CRM and store, automated.",
     tools: "n8n, Make, Zapier, Salesforce, HubSpot, Shopify, Java",
   },
   {
@@ -415,34 +279,21 @@ export const CAPABILITIES = [
   },
   {
     name: "Evals, monitoring and self-hosted AI",
-    body: "MCP servers for governed access to your data, Langfuse evals so you can see quality and cost, and hosting in your cloud or on-premise.",
+    body: "MCP servers for governed access to your data, and evals so you can see quality and cost.",
     tools: "MCP, Langfuse, AWS, on-premise",
   },
 ] as const;
 
-export const ENGAGEMENTS = [
-  {
-    name: "Enterprise engagement",
-    forWhom: "For enterprises and larger organisations",
-    steps: [
-      ["Discovery audit", "Fixed scope, fixed fee, with your teams. Ends with an audit report and a pilot recommendation."],
-      ["Pilot", "One workflow with one team, live in production, against criteria agreed upfront."],
-      ["Rollout", "Across teams and functions, improved every week, with a dedicated engineer on a monthly retainer."],
-    ],
-    note: "Every phase ends with a decision point. You continue only if the previous phase delivered.",
-    cta: "Book a discovery call",
-  },
-  {
-    name: "AI Audit",
-    forWhom: "For growing businesses",
-    steps: [
-      ["AI Audit", "Fixed scope, 1 to 2 weeks, remote or on site. Maps where AI and automation pay off in your business."],
-      ["First build", "Live within weeks of the audit."],
-    ],
-    note: "Same model, smaller scope.",
-    cta: "Book an AI Audit call",
-  },
-] as const;
+/** The one way to start, for any size of business. The last step is the client's decision. */
+export const START = {
+  heading: "Start with a free AI audit",
+  intro: "No fee and no commitment. You pay only once you decide to build.",
+  steps: [
+    ["Tell us how the work flows today", "We start with a call, then sit with your teams to see how it really gets done."],
+    ["You get a ranked list", "Where AI pays off, where it doesn't, and what to build first."],
+    ["You decide", "Go ahead with a pilot, or stop there. No long contract before you've seen results."],
+  ],
+} as const;
 
 /** Partner marks shown in the strip under the homepage hero. The full list is on About. */
 export const PARTNER_STRIP = [
@@ -454,12 +305,7 @@ export const PARTNER_STRIP = [
   ["Shopify", "Partner"],
 ] as const;
 
-/** Trust points placed down the homepage, each beside the claim it backs. */
 export const TRUST = {
-  team: {
-    heading: "The engineers who sit with your team",
-    body: "A team of engineers from Amazon and YC-backed startups, led by the founders. The engineers you meet are the ones who build it.",
-  },
   cta: "A call with our engineers, not a sales team.",
 } as const;
 

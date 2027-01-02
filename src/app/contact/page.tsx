@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 const ON_THE_CALL = [
   "You tell us how the work flows today, and where the system falls behind it.",
   "We tell you where AI would fit, and where it wouldn't.",
-  "You leave knowing what a discovery audit or an AI Audit would cover.",
+  "You leave knowing what the free AI audit would cover.",
 ];
 
 export default function ContactPage() {

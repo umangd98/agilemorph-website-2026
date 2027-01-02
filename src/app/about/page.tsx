@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Container } from "@/components/Container";
-import { CtaBand, Explainer, Founders } from "@/components/site/blocks";
+import { CtaBand, Founders } from "@/components/site/blocks";
 import { PageShell } from "@/components/site/PageShell";
 import { PartnerMark } from "@/components/site/PartnerMark";
 import { Section } from "@/components/site/Section";
@@ -22,35 +22,28 @@ export default function AboutPage() {
       <section className="pt-14 pb-16 sm:pt-20 sm:pb-20">
         <Container>
           <h1 className="type-display max-w-4xl">A forward deployed engineering firm.</h1>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
-            <p className="type-lede max-w-xl text-ink-muted">
-              We find where AI fits in your business, build it into the systems you already run or from scratch,
-              ship it, make sure your people use it, and keep improving it from their feedback.
-            </p>
-            <Explainer className="self-start" />
-          </div>
+          <p className="type-lede mt-8 max-w-2xl text-ink-muted">
+            Led by its founders. The engineers you meet are the ones who build it.
+          </p>
         </Container>
       </section>
 
-      <Section title="Where we come from">
-        <div className="grid gap-10 md:grid-cols-2 md:gap-16">
-          <p className="type-lede">
-            We are based in Nagpur, India, and work with clients wherever
-            they are. Our work happens inside client businesses, alongside
-            their teams, on site or remote.
-          </p>
-          <p className="type-lede text-ink-muted">
-            We are a services firm with an R&amp;D arm. What our engineers learn there about new
-            models and tools comes straight back into the work we do for clients.
+      <Section>
+        <h2 className="sr-only">The founders</h2>
+        <Founders />
+      </Section>
+
+      <Section tone="panel">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+          <h2 className="type-title">Where we work</h2>
+          <p className="type-lede max-w-2xl text-ink-muted">
+            Inside client businesses, on site or remote, wherever they are. We&apos;re based in Nagpur, India. We also
+            run an R&amp;D arm, and what we learn there about new models and tools goes straight into client work.
           </p>
         </div>
       </Section>
 
-      <Section title="The founders">
-        <Founders />
-      </Section>
-
-      <Section title="Certified across the stack" intro="We pick the tool for the workflow, and write the code when no-code is the wrong fit.">
+      <Section className="border-t-0" title="Certified across the stack">
         <dl className="grid grid-cols-2 border-b border-rule sm:grid-cols-4">
           {CERTIFICATIONS.map(([name, level]) => (
             <div key={name} className="border-t border-rule py-6 pr-4">
