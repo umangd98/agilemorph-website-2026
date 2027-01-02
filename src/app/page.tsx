@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Container } from "@/components/Container";
 import { StructuredData } from "@/components/StructuredData";
 import { Adoption } from "@/components/site/Adoption";
 import {
@@ -13,9 +14,11 @@ import {
 } from "@/components/site/blocks";
 import { ClientTypes } from "@/components/site/ClientTypes";
 import { Hero } from "@/components/site/Hero";
+import { LogoWall } from "@/components/site/LogoWall";
 import { PageShell } from "@/components/site/PageShell";
 import { Section, TermList } from "@/components/site/Section";
 import { Faces, PartnerStrip, TeamStrip } from "@/components/site/Trust";
+import { LOGO_WALL, LOGO_WALL_MIN } from "@/content/clients";
 import { FAQ, OWNERSHIP, SITE_DESCRIPTION, SITE_TITLE, TRUST } from "@/content/site";
 import { faqPageSchema } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -43,6 +46,15 @@ export default function HomePage() {
       <Section className="border-t-0">
         <GapStatement />
       </Section>
+
+      {LOGO_WALL.length >= LOGO_WALL_MIN ? (
+        <section className="bg-panel py-20 sm:py-28">
+          <Container>
+            <h2 className="type-title mb-12 text-center sm:mb-14">Trusted by companies across the globe</h2>
+            <LogoWall cards={LOGO_WALL} />
+          </Container>
+        </section>
+      ) : null}
 
       <Section
         title="Find, build, ship, adopt, iterate"

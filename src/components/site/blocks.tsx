@@ -1,7 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
 
-import { CASE_STUDIES } from "@/content/case-studies";
 import { FOUNDERS, GAP } from "@/content/site";
 
 import { WithMarks } from "./PartnerMark";
@@ -65,32 +63,5 @@ export function Founders() {
         </article>
       ))}
     </div>
-  );
-}
-
-export function CaseStudyRows({ limit }: { limit?: number }) {
-  const studies = limit ? CASE_STUDIES.slice(0, limit) : CASE_STUDIES;
-  return (
-    <ul className="border-b border-rule">
-      {studies.map((study) => (
-        <li key={study.slug} className="border-t border-rule">
-          <Link
-            href={`/case-studies/${study.slug}`}
-            className="group relative grid gap-2 py-7 before:absolute before:inset-x-0 before:-top-px before:h-px before:origin-left before:scale-x-0 before:bg-green before:transition-transform before:duration-500 before:ease-out hover:before:scale-x-100 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_8rem] md:items-baseline md:gap-8"
-          >
-            <h3 className="type-heading transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-green">
-              {study.client}
-            </h3>
-            <p className="text-ink-muted">{study.headline}</p>
-            <p className="text-sm text-ink-faint md:text-right">
-              {study.status ? (
-                <span className="text-amber">{study.status}, </span>
-              ) : null}
-              {study.region}
-            </p>
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
