@@ -30,7 +30,7 @@ export default function HowWeWorkPage() {
         <Stages />
       </Section>
 
-      <Section id="ai-audit" tone="panel" title="Inside the AI audit" intro="Fixed scope, fixed fee.">
+      <Section id="ai-audit" tone="panel" title="Inside the AI audit" intro="Free, with a fixed scope and no obligation to build.">
         <TermList items={DISCOVERY_AUDIT} className="lg:grid-cols-4" />
       </Section>
 

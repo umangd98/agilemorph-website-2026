@@ -100,7 +100,7 @@ export const COMPARISON = {
 export const PHASES = [
   {
     name: "Find",
-    part: "AI audit",
+    part: "Free AI audit",
     verb: "We find where AI fits",
     summary: "We embed with your teams, see how the work really gets done, and find where AI pays off.",
     work: "We sit with the people who do the work and find where AI pays off.",
@@ -222,6 +222,10 @@ export const FAQ: ReadonlyArray<readonly [question: string, answer: string, link
     "What systems do you work with?",
     "SAP, Salesforce, HubSpot, Zendesk, ERPs, CRMs, helpdesks, Microsoft 365, Google Workspace, WhatsApp Business, Shopify and custom software.",
   ],
+  [
+    "What does the AI audit cost?",
+    "Nothing. You get the ranked list and a recommendation for what to build first, and pay only if you go ahead with a pilot.",
+  ],
   ["How long until something is live?", "The first workflow is usually live in production within weeks of the audit."],
   ["Do you work on site?", "Yes, when the work needs it. Otherwise we work remote-embedded, with daily working sessions with your team."],
   ["What happens after it ships?", "We stay. We measure who uses it, collect feedback and ship improvements every week until it is the default way of working."],
@@ -282,12 +286,12 @@ export const CAPABILITIES = [
 
 /** The one way to start, for any size of business. The last step is the client's decision. */
 export const START = {
-  heading: "Start with an AI audit",
-  intro: "Fixed scope, fixed fee, and no long contract before you've seen results.",
+  heading: "Start with a free AI audit",
+  intro: "No fee and no commitment. You pay only once you decide to build.",
   steps: [
     ["Tell us how the work flows today", "We start with a call, then sit with your teams to see how it really gets done."],
     ["You get a ranked list", "Where AI pays off, where it doesn't, and what to build first."],
-    ["You decide", "Go ahead with a pilot, or stop there."],
+    ["You decide", "Go ahead with a pilot, or stop there. No long contract before you've seen results."],
   ],
 } as const;
 

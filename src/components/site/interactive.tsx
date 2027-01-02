@@ -92,7 +92,7 @@ export function FaqAccordion() {
 
 export function CtaBand({
   heading = "Let's find where AI fits in your business.",
-  body = "Book a discovery call. We'll tell you where AI would pay off in your systems, and what the first build would take.",
+  body = "Book a discovery call. We'll tell you where AI would pay off in your systems, and what the first build would take. The AI audit that follows is free.",
   faces,
 }: {
   heading?: string;
